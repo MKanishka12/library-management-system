@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Books</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h1 class="text-center text-primary mb-4">
+        📚 Library Books
+    </h1>
+
+    <table class="table table-striped table-bordered table-hover">
+
+        <tr>
+            <th>ID</th>
+            <th>Book</th>
+            <th>Author</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+
+        {% for book in books %}
+
+        <tr>
+
+            <td>{{ book[0] }}</td>
+            <td>{{ book[1] }}</td>
+            <td>{{ book[2] }}</td>
+            <td>{{ book[3] }}</td>
+
+            <td>
+
+                <a href="/edit-book/{{ book[0] }}">
+                    <button class="btn btn-warning btn-sm">
+                        Edit
+                    </button>
+                </a>
+
+                <a href="/delete-book/{{ book[0] }}">
+                    <button class="btn btn-danger btn-sm">
+                        Delete
+                    </button>
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <a href="/" class="btn btn-secondary">
+        🏠 Home
+    </a>
+
+    <a href="/add-book" class="btn btn-success">
+        ➕ Add Book
+    </a>
+
+</div>
+
+</body>
+</html>
